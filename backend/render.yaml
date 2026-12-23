@@ -1,0 +1,47 @@
+
+databases:
+  - name: dellivery-ndr-database
+    plan: free
+    databaseName: dellivery_ndr_rescue
+    user: dellivery_user
+
+services:
+  - type: web
+    name: dellivery-ndr-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_HOST
+        fromDatabase:
+          name: dellivery-ndr-database
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: dellivery-ndr-database
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: dellivery-ndr-database
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: dellivery-ndr-database
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: dellivery-ndr-database
+          property: password
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TMS_API_KEY
+        sync: false
+      - key: TMS_BASE_URL
+        value: https://d2fx6o52qv8n2b.cloudfront.net
+      - key: ENABLE_EVAL_API
+        value: true
