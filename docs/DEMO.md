@@ -52,3 +52,15 @@ Backend: Render
 
 Database: PostgreSQL
 
+## Dashboard Demo Flow
+
+1. Open the deployed Dellivery NDR Rescue dashboard.
+2. Show the Operations Overview and live NDR metrics.
+3. Open Conversations and demonstrate customer records.
+4. Select a conversation to view chat history.
+5. Demonstrate Human Takeover and Release to AI.
+6. Open Shipments to view shipment records.
+7. Show masked customer phone information.
+8. Open Analytics to view conversation status distribution.
+9. Demonstrate the AI-powered delivery reattempt flow.
+10. Show the shipment timeline and TMS integration.

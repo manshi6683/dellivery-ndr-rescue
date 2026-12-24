@@ -72,6 +72,16 @@
   font-weight: 600;
 }
 
+.nav-item:hover {
+  background: #202c43;
+  color: #ffffff;
+}
+
+.nav-item:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
 .sidebar-bottom {
   margin-top: auto;
   padding: 15px 10px;
@@ -648,4 +658,67 @@ table td {
   .metrics-grid {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar {
+    display: flex !important;
+    width: 100%;
+    min-width: 100%;
+    min-height: auto;
+    padding: 15px;
+  }
+
+  .brand {
+    margin-bottom: 20px;
+  }
+
+  .nav-label {
+    margin-bottom: 8px;
+  }
+
+  .nav-item {
+    display: inline-flex;
+    width: auto;
+    margin: 3px;
+    padding: 10px;
+  }
+
+  .sidebar-bottom {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    z-index: 20;
+    pointer-events: auto;
+  }
+
+  .nav-item {
+    position: relative;
+    z-index: 21;
+    pointer-events: auto;
+  }
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.sidebar-nav .nav-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  cursor: pointer;
+  pointer-events: auto;
 }

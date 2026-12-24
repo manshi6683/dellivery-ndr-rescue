@@ -68,3 +68,15 @@ Frontend: https://dellivery-ndr-rescue-2l1jq0lhb-manshicbse2004-9059.vercel.app/
 
 Backend: https://dellivery-ndr-backend-avbg.onrender.com
 
+## Latest Dashboard Improvements
+
+- Responsive operations dashboard for desktop and mobile.
+- Live NDR, conversation and shipment metrics.
+- Conversation search and status filtering.
+- Shipment records with masked phone information.
+- Human agent takeover and AI release controls.
+- Customer conversation history and reply interface.
+- Shipment timeline integration.
+- Analytics dashboard with Active, Resolved and Opted Out distribution.
+- Automatic dashboard refresh every 30 seconds.
+- Live backend integration with PostgreSQL and Dellivery TMS API.

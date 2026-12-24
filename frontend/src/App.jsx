@@ -440,32 +440,33 @@ function App() {
           </div>
         </div>
 
-        <div className="nav-label">WORKSPACE</div>
-
-        {["Overview", "Conversations", "Shipments", "Analytics"].map(
-          (page) => (
-            <button
-              key={page}
-              className={`nav-item ${activePage === page ? "active" : ""}`}
-              onClick={() => {
-                setActivePage(page);
-                setSearchTerm("");
-                setStatusFilter("all");
-                closeChat();
-              }}
-            >
-              <span>
-                {{
-                  Overview: "▦",
-                  Conversations: "💬",
-                  Shipments: "📦",
-                  Analytics: "📊"
-                }[page]}
-              </span>
-              {page}
-            </button>
-          )
-        )}
+        <nav className="sidebar-nav">
+          {["Overview", "Conversations", "Shipments", "Analytics"].map(
+            (page) => (
+              <button
+                type="button"
+                key={page}
+                className={`nav-item ${activePage === page ? "active" : ""}`}
+                onClick={() => {
+                  setActivePage(page);
+                  setSearchTerm("");
+                  setStatusFilter("all");
+                  closeChat();
+                }}
+              >
+                <span>
+                  {{
+                    Overview: "▦",
+                    Conversations: "💬",
+                    Shipments: "📦",
+                    Analytics: "📊",
+                  }[page]}
+                </span>
+                {page}
+              </button>
+            )
+          )}
+        </nav>
 
         <div className="sidebar-bottom">
           <div className="system-status">
