@@ -449,10 +449,8 @@ function App() {
               key={page}
               className={`nav-item ${activePage === page ? "active" : ""}`}
               onClick={() => {
-                console.log("Navigation clicked:", page);
+                alert("Clicked: " + page);
                 setActivePage(page);
-                setSearchTerm("");
-                setStatusFilter("all");
                 closeChat();
               }}
             >
