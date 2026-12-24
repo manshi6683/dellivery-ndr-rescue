@@ -236,6 +236,25 @@ function App() {
     setShipmentTimeline([]);
     setReplyText("");
   };
+  const analyticsStats = [
+    {
+      label: "Active",
+      count: conversations.filter((c) => c.status === "active").length,
+      color: "#3b82f6",
+    },
+    {
+      label: "Resolved",
+      count: conversations.filter((c) => c.status === "resolved").length,
+      color: "#10b981",
+    },
+    {
+      label: "Opted Out",
+      count: conversations.filter((c) => c.status === "opted_out").length,
+      color: "#f59e0b",
+    },
+  ];
+
+  const totalConversations = conversations.length;
 
   const renderConversationTable = () => (
     <>
@@ -296,13 +315,12 @@ function App() {
 
                   <td>
                     <span
-                      className={`status-badge ${
-                        item.status === "resolved"
-                          ? "resolved"
-                          : item.status === "opted_out"
-                            ? "opted-out"
-                            : "active"
-                      }`}
+                      className={`status-badge ${item.status === "resolved"
+                        ? "resolved"
+                        : item.status === "opted_out"
+                          ? "opted-out"
+                          : "active"
+                        }`}
                     >
                       {item.status}
                     </span>
@@ -378,7 +396,9 @@ function App() {
               <tr>
                 <th>AWB NUMBER</th>
                 <th>CUSTOMER</th>
+                <th>PHONE</th>
                 <th>STATUS</th>
+                <th>PAYMENT MODE</th>
                 <th>CREATED AT</th>
               </tr>
             </thead>
@@ -388,11 +408,13 @@ function App() {
                 <tr key={item.id || item.awb || index}>
                   <td className="awb-cell">{item.awb || "—"}</td>
                   <td>{item.customer_name || "Customer"}</td>
+                  <td>{item.phone ? "••••••" : "—"}</td>
                   <td>
                     <span className="status-badge active">
                       {item.status || "Unknown"}
                     </span>
                   </td>
+                  <td>{item.payment_mode || "—"}</td>
                   <td>
                     {item.created_at
                       ? new Date(item.created_at).toLocaleDateString()
@@ -662,39 +684,44 @@ function App() {
                   <h2>Conversation Analytics</h2>
                   <p>Current conversation status distribution.</p>
                 </div>
+                <span className="live-label">LIVE ANALYTICS</span>
               </div>
 
-              {[
-                {
-                  label: "Active",
-                  count: conversations.filter((c) => c.status === "active").length
-                },
-                {
-                  label: "Resolved",
-                  count: conversations.filter((c) => c.status === "resolved").length
-                },
-                {
-                  label: "Opted Out",
-                  count: conversations.filter((c) => c.status === "opted_out").length
-                }
-              ].map((item) => (
-                <div className="timeline-item" key={item.label}>
-                  <div>
-                    <strong>{item.label}</strong>
-                    <p>{item.count} conversations</p>
+              {analyticsStats.map((item) => {
+                const percentage =
+                  totalConversations > 0
+                    ? (item.count / totalConversations) * 100
+                    : 0;
+
+                return (
+                  <div className="analytics-card" key={item.label}>
+                    <div className="analytics-card-heading">
+                      <strong>{item.label}</strong>
+                      <span>{item.count} conversations</span>
+                    </div>
+
+                    <div className="analytics-progress">
+                      <div
+                        style={{
+                          width: `${percentage}%`,
+                          background: item.color,
+                        }}
+                      />
+                    </div>
+
+                    <small>{percentage.toFixed(1)}%</small>
                   </div>
-                </div>
-              ))}
+                );
+              })}
 
               <div className="filter-count">
-                Total conversations: {conversations.length}
+                Total conversations: {totalConversations}
                 {" · "}
                 Total shipments: {shipments.length}
               </div>
             </section>
           </>
         )}
-
         <footer className="footer">
           Dellivery NDR Rescue · AI Operations Platform
         </footer>
