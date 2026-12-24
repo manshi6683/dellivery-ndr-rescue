@@ -26,6 +26,11 @@ Dellivery NDR Rescue automates customer communication and helps resolve delivery
 - PII masking before AI processing.
 
 ## Tech Stack
+## Live Deployment
+
+- Frontend: https://dellivery-ndr-rescue-2l1jq0lhb-manshicbse2004-9059.vercel.app/
+- Backend: https://dellivery-ndr-backend-avbg.onrender.com
+- Health Check: https://dellivery-ndr-backend-avbg.onrender.com/health
 
 ### Frontend
 - React
