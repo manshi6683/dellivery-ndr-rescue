@@ -13,6 +13,7 @@ import outcomeRoutes from "./routes/outcomeRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import takeoverRoutes from "./routes/takeoverRoutes.js";
 import evalRoutes from "./routes/evalRoutes.js";
+import initDb from "./config/initDb.js";
 
 import {
   processPendingReminders,
@@ -58,15 +59,25 @@ app.get("/health", (req, res) => {
 // Start server
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+const startServer = async () => {
+  try {
+    await initDb();
 
-  // Check pending reminders every minute
-  processPendingReminders();
-  processUnansweredReminders();
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
 
-  setInterval(() => {
-    processPendingReminders();
-    processUnansweredReminders();
-  }, 60 * 1000);
-});
+      processPendingReminders();
+      processUnansweredReminders();
+
+      setInterval(() => {
+        processPendingReminders();
+        processUnansweredReminders();
+      }, 60 * 1000);
+    });
+  } catch (error) {
+    console.error("Database initialization failed:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
