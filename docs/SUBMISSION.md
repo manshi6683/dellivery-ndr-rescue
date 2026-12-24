@@ -58,4 +58,4 @@ React, Vite, Node.js, Express, PostgreSQL, Gemini API, TMS API.
 - [x] Analytics dashboard
 - [x] Responsive UI
 - [ ] Final screenshots added
-- [ ] Final demo recording
+- [x] Final demo recording
