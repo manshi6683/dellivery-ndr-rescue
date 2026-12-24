@@ -67,7 +67,7 @@ dellivery-ndr-rescue/
 ### 1. Clone repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/manshi6683/dellivery-ndr-rescue.git
 cd dellivery-ndr-rescue
 ```
 
